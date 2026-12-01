@@ -14,8 +14,56 @@
     <h1>Animated ASCII Portrait</h1>
     <p>Turn any photo into a living, breathing portrait made of characters.<br />
        Your photo stays on your computer: nothing is uploaded.</p>
-    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <div class="welcome-actions">
+      <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+      <button type="button" id="welcome-gallery-btn" class="button button-secondary">Browse Curated Gallery</button>
+    </div>
     <p class="small">or drop one anywhere on this page</p>
+  </div>
+
+  <!-- Floating toggle for the read-only owner-curated gallery -->
+  <button type="button" id="gallery-toggle" class="gallery-toggle" aria-expanded="false" aria-controls="gallery-panel">
+    Gallery
+  </button>
+
+  <!-- Read-only static photo gallery -->
+  <aside id="gallery-panel" class="gallery-panel" hidden aria-label="Curated Photo Gallery">
+    <div class="gallery-shell">
+      <header class="gallery-header">
+        <div>
+          <div class="gallery-title-row">
+            <h2 id="gallery-title">Curated Portrait Gallery</h2>
+            <span class="gallery-badge">Read-Only</span>
+          </div>
+          <p id="gallery-subtitle" class="gallery-subtitle"></p>
+        </div>
+        <button type="button" id="gallery-close" class="icon-btn" aria-label="Close gallery">&times;</button>
+      </header>
+      <div id="gallery-grid" class="gallery-grid" role="list"></div>
+    </div>
+  </aside>
+
+  <!-- Professional lightbox image preview -->
+  <div id="gallery-lightbox" class="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" id="lightbox-close" class="icon-btn lightbox-close" aria-label="Close preview">&times;</button>
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="Previous photo">&#8249;</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" alt="" draggable="false" />
+        </figure>
+        <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="lightbox-footer">
+        <div class="lightbox-meta">
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-caption"></p>
+          <span id="lightbox-counter" class="lightbox-counter"></span>
+        </div>
+        <button type="button" id="lightbox-animate" class="button">Animate in ASCII</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" hidden></div>
@@ -24,5 +72,7 @@
   <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
   <script src="animated-ascii.js"></script>
+  <script src="gallery-config.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>

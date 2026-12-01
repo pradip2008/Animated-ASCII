@@ -729,13 +729,18 @@
   document.addEventListener("pointerleave", () => { mouse.active = false; });
   window.addEventListener("blur", () => { mouse.active = false; });
   window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
+    if (e.target.closest && e.target.closest("#welcome, #toast pre, #gallery-toggle, #gallery-panel, #gallery-lightbox")) return;
     if (calib && calib.done) { calib = null; showToast(""); return; }
     if (calib) { calibClick(e.clientX, e.clientY); return; }
     setMouse(e.clientX, e.clientY);
     ripples.push({ x: e.clientX, y: e.clientY, t: (performance.now() - startTime) / 1000 });
   });
   window.addEventListener("keydown", (e) => {
+    const galleryOpen = ["gallery-panel", "gallery-lightbox"].some((id) => {
+      const el = document.getElementById(id);
+      return el && !el.hidden;
+    });
+    if (galleryOpen) return;
     const k = e.key.toLowerCase();
     if (k === "t") { theme = theme === "dark" ? "paper" : "dark"; localStorage.setItem("ascii-theme", theme); applyTheme(); }
     if (k === "s") {   // save the current frame
@@ -753,6 +758,16 @@
   });
   let resizeTimer;
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
+
+  window.AnimatedASCII = Object.freeze({
+    loadPortrait: (src, newSettings) => {
+      if (!src) return;
+      const base = window.PORTRAIT_SETTINGS || {};
+      const merged = Object.assign({ face: base.face, wind: base.wind }, newSettings || {});
+      load(src, merged);
+      if (welcome) welcome.hidden = true;
+    }
+  });
 
   build();   // size the canvas right away, even before a photo is chosen
   if (window.PORTRAIT_SRC) load(window.PORTRAIT_SRC);
